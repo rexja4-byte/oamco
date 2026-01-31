@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OAMCO | General Contracting</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configuration -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                50: '#eff6ff',
+                100: '#dbeafe',
+                200: '#bfdbfe',
+                300: '#93c5fd',
+                400: '#60a5fa',
+                500: '#3b82f6',
+                600: '#2563eb', // Primary Corporate Blue
+                700: '#1d4ed8',
+                800: '#1e40af',
+                900: '#1e3a8a',
+                950: '#172554', // Deep Navy
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Playfair Display', 'serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      html { scroll-behavior: smooth; }
+      /* Custom utility for hexagonal clip path */
+      .hexagon {
+        clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      }
+      .hexagon-wide {
+        clip-path: polygon(10% 0%, 90% 0%, 100% 50%, 90% 100%, 10% 100%, 0% 50%);
+      }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 w-full bg-white shadow-md z-50">
+        <!-- Top Bar -->
+        <div class="bg-brand-600 text-white py-2 px-4 text-sm hidden md:block">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                <div class="flex space-x-6">
+                    <span class="flex items-center gap-2"><i data-lucide="phone" class="w-3.5 h-3.5"></i> +966 54 523 5377</span>
+                    <span class="flex items-center gap-2"><i data-lucide="mail" class="w-3.5 h-3.5"></i> oamcocontracting@gmail.com</span>
+                </div>
+                <span>Kingdom of Saudi Arabia</span>
+            </div>
+        </div>
+
+        <!-- Main Nav -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="text-3xl font-serif font-bold text-gray-900 tracking-tighter">
+                        OAMCO<span class="text-brand-600 text-4xl">.</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-brand-600 font-medium transition-colors duration-300 uppercase text-sm tracking-wider">Home</a>
+                    <a href="#about" class="text-gray-700 hover:text-brand-600 font-medium transition-colors duration-300 uppercase text-sm tracking-wider">About</a>
+                    <a href="#services" class="text-gray-700 hover:text-brand-600 font-medium transition-colors duration-300 uppercase text-sm tracking-wider">Services</a>
+                    <a href="#team" class="text-gray-700 hover:text-brand-600 font-medium transition-colors duration-300 uppercase text-sm tracking-wider">Team</a>
+                    <a href="#contact" class="text-gray-700 hover:text-brand-600 font-medium transition-colors duration-300 uppercase text-sm tracking-wider">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-brand-600 focus:outline-none">
+                        <i data-lucide="menu" class="w-7 h-7"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-600 hover:bg-gray-50">Home</a>
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-600 hover:bg-gray-50">About</a>
+                <a href="#services" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-600 hover:bg-gray-50">Services</a>
+                <a href="#team" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-600 hover:bg-gray-50">Team</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-600 hover:bg-gray-50">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div id="home" class="relative h-screen min-h-[600px] flex items-center justify-center bg-brand-950 overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070&auto=format&fit=crop" 
+                alt="Construction Site" 
+                class="w-full h-full object-cover opacity-40"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-950/80 to-transparent"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="md:w-3/4">
+                <h2 class="text-brand-400 font-bold tracking-widest uppercase mb-4 text-lg md:text-xl">
+                    Trade Name: OAMCO
+                </h2>
+                <h1 class="text-4xl md:text-5xl lg:text-7xl font-serif font-bold text-white leading-tight mb-6">
+                    Afaq Al Omran AL masiya Contracting Company
+                </h1>
+                <p class="text-xl text-gray-100 mb-8 max-w-2xl font-light border-l-4 border-brand-500 pl-6">
+                    A Fully Licensed Manpower Supply Agency & General Contracting Firm. Building the future with precision and excellence.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#contact" class="px-8 py-4 bg-brand-600 text-white font-bold rounded hover:bg-brand-500 transition duration-300 text-center shadow-lg shadow-brand-900/50">
+                        Get a Quote
+                    </a>
+                    <a href="#services" class="px-8 py-4 border border-white text-white font-bold rounded hover:bg-white hover:text-brand-900 transition duration-300 text-center">
+                        Our Services
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Decorative Strip -->
+        <div class="absolute bottom-0 left-0 w-full h-2 bg-brand-500"></div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <!-- Section Heading -->
+                    <div class="mb-12">
+                        <h2 class="text-3xl md:text-4xl font-serif font-bold text-brand-600 mb-4 uppercase tracking-wide">Introduction</h2>
+                        <div class="w-24 h-1 bg-gray-300"></div>
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">
+                        Trusted Manpower & Contracting in Saudi Arabia
+                    </h3>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        <strong>Afaq Al Omran AL masiya Contracting Company</strong> (Trade Name: OAMCO) is a premier establishment based in Gazzah, Makkah. We are a fully licensed manpower supply agency and a leader in general contracting.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed mb-8">
+                         Combining extensive experience with a dedication to high-quality service, we strive for excellence in every project. Whether providing skilled workforce solutions or executing complex civil and electro-mechanical projects, we prioritize customer satisfaction and safety above all else.
+                    </p>
+                    
+                    <div class="bg-brand-50 p-6 border-l-4 border-brand-600 rounded-r-lg">
+                        <h4 class="font-bold text-gray-900 mb-2">Our Mission</h4>
+                        <p class="text-gray-600 text-sm italic">
+                            "To deliver services that exceed our clients' expectations and enhance their aspirations. We constantly strive for excellence and quality in every aspect of our business."
+                        </p>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <!-- Hexagon Image Component -->
+                    <div class="relative w-full aspect-square flex items-center justify-center drop-shadow-xl filter w-full max-w-md">
+                        <div class="absolute inset-0 bg-brand-600 hexagon transform translate-x-2 translate-y-2 opacity-30"></div>
+                        <div class="w-full h-full hexagon overflow-hidden bg-white border-4 border-white relative z-10">
+                            <img 
+                                src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2070&auto=format&fit=crop" 
+                                alt="Meeting" 
+                                class="w-full h-full object-cover"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision/Values Strip -->
+    <section class="py-16 bg-brand-600 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <div class="p-6 bg-brand-700/50 rounded-lg">
+                    <div class="mb-4 flex justify-center"><i data-lucide="check-circle-2" class="w-12 h-12"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Quality</h3>
+                    <p class="text-brand-100">Adhering to the highest standards in every detail of our work.</p>
+                </div>
+                <div class="p-6 bg-brand-700/50 rounded-lg">
+                    <div class="mb-4 flex justify-center"><i data-lucide="shield-check" class="w-12 h-12"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Safety</h3>
+                    <p class="text-brand-100">Commitment to safety protocols for our team and environment.</p>
+                </div>
+                <div class="p-6 bg-brand-700/50 rounded-lg">
+                    <div class="mb-4 flex justify-center"><i data-lucide="zap" class="w-12 h-12"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Innovation</h3>
+                    <p class="text-brand-100">Utilizing modern technologies for efficient project execution.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12 text-center">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-brand-600 mb-4 uppercase tracking-wide">Our Services</h2>
+                <div class="w-24 h-1 bg-gray-300 mx-auto"></div>
+            </div>
+            <p class="text-center text-gray-600 max-w-2xl mx-auto mb-16">
+                We specialize in supplying highly skilled manpower across various departments.
+            </p>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Service 1: Civil -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-shadow duration-300 group">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-brand-900/20 group-hover:bg-brand-900/0 transition-colors z-10"></div>
+                        <img src="https://picsum.photos/800/600?random=1" alt="Civil Department" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"/>
+                    </div>
+                    <div class="p-8">
+                        <div class="w-12 h-12 bg-brand-600 text-white rounded flex items-center justify-center mb-6 -mt-14 relative z-20 border-4 border-white shadow-sm">
+                            <i data-lucide="construction" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-brand-600 transition-colors">Civil Department</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                            Skilled workforce including Masons, Carpenters, Steel Fixers, Plumbers, and General Labor.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Service 2: Electrical -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-shadow duration-300 group">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-brand-900/20 group-hover:bg-brand-900/0 transition-colors z-10"></div>
+                        <img src="https://picsum.photos/800/600?random=2" alt="Electrical Department" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"/>
+                    </div>
+                    <div class="p-8">
+                        <div class="w-12 h-12 bg-brand-600 text-white rounded flex items-center justify-center mb-6 -mt-14 relative z-20 border-4 border-white shadow-sm">
+                            <i data-lucide="zap" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-brand-600 transition-colors">Electrical Department</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                            Expert Electricians, Electrical Foremen, A/C Technicians, Duct Fitters, and MEP support.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Service 3: Safety -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-shadow duration-300 group">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-brand-900/20 group-hover:bg-brand-900/0 transition-colors z-10"></div>
+                        <img src="https://picsum.photos/800/600?random=3" alt="Safety Department" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"/>
+                    </div>
+                    <div class="p-8">
+                        <div class="w-12 h-12 bg-brand-600 text-white rounded flex items-center justify-center mb-6 -mt-14 relative z-20 border-4 border-white shadow-sm">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-brand-600 transition-colors">Safety Department</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                            Certified HSE Trainers, Officers, and Supervisors ensuring site safety compliance.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="order-2 md:order-1">
+                    <div class="mb-12">
+                        <h2 class="text-3xl md:text-4xl font-serif font-bold text-brand-600 mb-4 uppercase tracking-wide">Our Team</h2>
+                        <div class="w-24 h-1 bg-gray-300"></div>
+                    </div>
+                    <p class="text-gray-600 mb-8">
+                        Our success is driven by our distinguished team of experts and specialists. 
+                        We work as one team to be trusted and successful partners in every project we undertake.
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <div class="w-10 h-10 rounded-full bg-brand-100 flex items-center justify-center text-brand-600 mr-4"><i data-lucide="user"></i></div>
+                            <div>
+                                <p class="font-bold text-gray-900">Mohammed Uddin</p>
+                                <p class="text-xs text-brand-600 uppercase">Managing Director & CEO</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-10 h-10 rounded-full bg-brand-100 flex items-center justify-center text-brand-600 mr-4"><i data-lucide="user"></i></div>
+                            <div>
+                                <p class="font-bold text-gray-900">Sabbir Biswas</p>
+                                <p class="text-xs text-brand-600 uppercase">General Manager & HR</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="order-1 md:order-2 flex justify-center">
+                    <!-- Hexagon Image Component -->
+                    <div class="relative w-full aspect-square flex items-center justify-center drop-shadow-xl filter w-full max-w-md">
+                        <div class="absolute inset-0 bg-brand-600 hexagon transform translate-x-2 translate-y-2 opacity-30"></div>
+                        <div class="w-full h-full hexagon overflow-hidden bg-white border-4 border-white relative z-10">
+                            <img 
+                                src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=2070&auto=format&fit=crop" 
+                                alt="Team Work" 
+                                class="w-full h-full object-cover"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section id="contact" class="py-20 bg-brand-950 text-white relative overflow-hidden">
+        <!-- Decorative Hexagons in Background -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-brand-600 opacity-10 hexagon translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-brand-600 opacity-5 hexagon -translate-x-1/2 translate-y-1/4"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h2 class="text-3xl md:text-4xl font-serif font-bold text-white mb-6">Ready to Start?</h2>
+            <p class="text-gray-300 max-w-2xl mx-auto mb-10">
+                We'd love to hear from you if you're looking for Engineering services or have any inquiries about our general contracting capabilities.
+            </p>
+            <a href="mailto:oamcocontracting@gmail.com" class="inline-block px-8 py-4 bg-brand-600 text-white font-bold rounded hover:bg-brand-500 transition duration-300 shadow-lg shadow-brand-900/50">
+                Contact Us Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-950 text-brand-100 border-t border-brand-900 font-sans">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+            
+                <!-- Column 1: Brand Info -->
+                <div>
+                    <h3 class="text-2xl font-serif font-bold text-white mb-6 tracking-tight">
+                    OAMCO<span class="text-brand-500">.</span>
+                    </h3>
+                    <p class="text-brand-200 text-sm leading-relaxed mb-6">
+                    Afaq Al Omran AL masiya Contracting Company. A premier manpower supply and general contracting firm committed to excellence, safety, and innovation in the Kingdom of Saudi Arabia.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-brand-900 flex items-center justify-center text-white hover:bg-brand-600 transition-colors"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-brand-900 flex items-center justify-center text-white hover:bg-brand-600 transition-colors"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div>
+                    <h4 class="text-lg font-bold text-white mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-brand-200 hover:text-white hover:translate-x-1 transition-all inline-flex items-center"><i data-lucide="arrow-right" class="w-3.5 h-3.5 mr-2 text-brand-500"></i> Home</a></li>
+                        <li><a href="#about" class="text-brand-200 hover:text-white hover:translate-x-1 transition-all inline-flex items-center"><i data-lucide="arrow-right" class="w-3.5 h-3.5 mr-2 text-brand-500"></i> About Us</a></li>
+                        <li><a href="#services" class="text-brand-200 hover:text-white hover:translate-x-1 transition-all inline-flex items-center"><i data-lucide="arrow-right" class="w-3.5 h-3.5 mr-2 text-brand-500"></i> Our Services</a></li>
+                        <li><a href="#contact" class="text-brand-200 hover:text-white hover:translate-x-1 transition-all inline-flex items-center"><i data-lucide="arrow-right" class="w-3.5 h-3.5 mr-2 text-brand-500"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Our Services -->
+                <div>
+                    <h4 class="text-lg font-bold text-white mb-6">Our Expertise</h4>
+                    <ul class="space-y-3">
+                    <li class="text-brand-200 text-sm">Civil Construction</li>
+                    <li class="text-brand-200 text-sm">Electrical & Mechanical</li>
+                    <li class="text-brand-200 text-sm">Manpower Supply</li>
+                    <li class="text-brand-200 text-sm">Safety Management</li>
+                    <li class="text-brand-200 text-sm">Fire Fighting Systems</li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Contact Info -->
+                <div>
+                    <h4 class="text-lg font-bold text-white mb-6">Contact Us</h4>
+                    <div class="space-y-4">
+                    <div class="flex items-start">
+                        <i data-lucide="map-pin" class="shrink-0 text-brand-500 mt-1 mr-3 w-5 h-5"></i>
+                        <span class="text-brand-200 text-sm leading-relaxed">4340 Umair Ibn Saad St, Az Zahir Dist, Makkah 24222, KSA</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i data-lucide="phone" class="shrink-0 text-brand-500 mr-3 w-5 h-5"></i>
+                        <a href="tel:+966545235377" class="text-brand-200 text-sm hover:text-white transition-colors">+966 54 523 5377</a>
+                    </div>
+                    <div class="flex items-center">
+                        <i data-lucide="mail" class="shrink-0 text-brand-500 mr-3 w-5 h-5"></i>
+                        <a href="mailto:oamcocontracting@gmail.com" class="text-brand-200 text-sm hover:text-white transition-colors break-all">oamcocontracting@gmail.com</a>
+                    </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="bg-black/20 py-6">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center text-sm text-brand-400">
+                <div class="mb-4 md:mb-0">
+                    &copy; <span id="year"></span> OAMCO. All Rights Reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Initialize Scripts -->
+    <script>
+        // Icons
+        lucide.createIcons();
+
+        // Footer Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
